@@ -1,6 +1,12 @@
 图像帧序列查看器（UE）——版本迭代更新说明（降序）
 ================================================
 
+未发布维护记录（2026-12-30，GitHub 安全治理与 Dependabot 审查）
+- 合并 Dependabot PR #2：`actions/checkout` 从 `v4` 升级至 `v7`（PR 检查 8/8 通过）。
+- 已为 PR #3（`actions/setup-python` `v5` → `v7`）请求 `@dependabot rebase`，因与 PR #2 紧邻行冲突待变基验证后再合并。
+- 保持开放 PR #9（`ruff` `0.16.1` → `0.17.3`）与 PR #10（`mypy` `1.20.2` → `2.4.1`）：虽静态检查与类型检查本身通过，但当前基线 CI 存在 `Pillow 12.3.0` 安全漏洞（`pip-audit` 与 Dependabot 均提示需升至主版本 `13.0.0`，受 `pyproject.toml` `<13` 约束）及 `windows-smoke` 启动器退出码回归测试失败（`AssertionError: 1 != 7`），未强行合并或关闭。
+- 已启用仓库 Secret scanning、Secret scanning push protection、Dependabot alerts 与 Dependabot security updates；未启用自动合并。
+
 v3.7.1（当前最新版，2026-10-12）
 - Mac 与 Windows 启动器名称增加平台标识。
 - 按当前项目规则将“漏光”归入构图问题，并兼容导入旧 CSV 光影列中的“漏光”。
