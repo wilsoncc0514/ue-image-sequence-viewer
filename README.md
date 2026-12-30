@@ -17,9 +17,9 @@
 
 ## 环境要求
 
-- Python 3.10 或更高版本
+- Python 3.11 或更高版本（因 Pillow 13.0.0 起要求 Python >= 3.11）
 - Tkinter（通常随 Python 一同安装）
-- Pillow 12.3.0（已在 `requirements.txt` 固定）
+- Pillow 13.0.0（已在 `requirements.txt` 固定）
 
 ## 安装与运行
 
@@ -49,7 +49,7 @@ Windows 激活虚拟环境：
 - macOS：双击 `图形序列查看器/启动图形序列查看器-Mac.command`。
 - Windows：双击 `图形序列查看器\启动图形序列查看器-Windows.bat`。
 
-启动器优先使用程序目录内的 `.venv`，否则使用系统 Python。它们只检查 Python 3.10+、Tkinter 和 Pillow，不会自动下载或修改系统环境。
+启动器优先使用程序目录内的 `.venv`，其次使用 `PATH` 中满足要求的 `python`（兼容已激活的虚拟环境与 CI 运行时），最后回退 `py -3`（Windows）/ 系统 `python3`（macOS）。它们只检查 Python 3.11+、Tkinter 和 Pillow，不会自动下载或修改系统环境。Windows `--smoke-test` 模式下缺失依赖时不执行 `pause`，直接返回退出码 `1`。
 
 ## CSV 兼容与数据保护
 
@@ -100,7 +100,7 @@ python3 -m unittest discover -s tests -v
 
 ## 兼容性与限制
 
-- GitHub Actions 已配置 Python 3.10、3.12 和 3.14/Linux 矩阵；发布前以实际 CI 结果为准。
+- GitHub Actions 已配置 Python 3.11、3.12 和 3.14（Linux）及 Python 3.14（Windows）矩阵；发布前以实际 CI 结果为准。
 - macOS 为主要开发平台；Windows GUI 仍需每个重要版本进行实机验收。
 - 默认拒绝超过 16 MiB 的 CSV、超过 20 万行的 CSV、超过 20 万目录项目的扫描，以及超过 2 亿像素的单张图片；可在 `config/settings.py` 调整。
 - 本工具不是色彩管理审片器，目前不支持 EXR、OCIO/ACES 或视频容器。

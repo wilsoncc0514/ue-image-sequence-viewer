@@ -30,10 +30,13 @@ class LauncherTests(unittest.TestCase):
         self.assertIn("%~dp0", launcher)
         self.assertIn(r".venv\Scripts\pythonw.exe", launcher)
         self.assertIn('start ""', launcher)
-        self.assertIn("sys.version_info.__ge__((3, 10))", launcher)
+        self.assertIn("sys.version_info.__ge__((3, 11))", launcher)
         self.assertIn("%*", launcher)
         self.assertIn('if /I "%~1"=="--smoke-test"', launcher)
         self.assertIn('"%PY_CHECK%" %PY_ARGS% "%APP_DIR%main.py" %*', launcher)
+        self.assertIn("call :try_runtime", launcher)
+        self.assertIn("if not defined IS_SMOKE pause", launcher)
+        self.assertLess(launcher.index("where python"), launcher.index("where py"))
         self.assertNotIn("tasklist", launcher.lower())
 
     def test_windows_ci_runs_the_synchronous_launcher_smoke_test(self) -> None:

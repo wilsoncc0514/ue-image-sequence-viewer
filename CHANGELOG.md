@@ -2,6 +2,13 @@
 
 本项目的重要版本变化记录如下，采用降序排列。
 
+## 未发布（2026-12-30）
+
+- 升级 `Pillow` 至 `13.0.0`（同步 `requirements.txt` 与 `pyproject.toml` `requires-python = ">=3.11"`、`Pillow>=13.0,<14`），修复 43 个已披露去重安全公告；剩余 `GHSA-rr9w-vmjp-9cg9`（`CVE-2026-137940`，`ImageMath` 硬件异常）尚无官方修复版本（项目代码未导入或调用 `ImageMath`）。
+- 同步升级开发检查工具 `ruff` 至 `0.17.3`、`mypy` 至 `2.4.1`。
+- 修复 Windows 启动器 `启动图形序列查看器-Windows.bat`：运行时检测顺序调整为 `.venv` → `python` → `py -3`，仅选中通过 Python 3.11+ / Tkinter / Pillow 校验的解释器；`--smoke-test` 模式缺失依赖时不执行 `pause`，正确传播 `main.py` 退出码。
+- GitHub Actions 矩阵调整为 Python `3.11` / `3.12` / `3.14`，固定 `actions/checkout` 与 `actions/setup-python`（`@v7`）完整提交 SHA，增加 `concurrency` 与 `timeout-minutes`，并将 `pip-audit` 放在测试之后以便完整输出测试结果。
+
 ## v3.7.1 - 2026-10-12
 
 - Mac 与 Windows 启动器名称增加平台标识，降低用户误选入口的可能性。
