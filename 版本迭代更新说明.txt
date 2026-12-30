@@ -3,8 +3,11 @@
 
 未发布维护记录（2026-12-30，GitHub 安全治理与 Dependabot 审查）
 - 合并 Dependabot PR #2：`actions/checkout` 从 `v4` 升级至 `v7`（PR 检查 8/8 通过）。
-- 已为 PR #3（`actions/setup-python` `v5` → `v7`）请求 `@dependabot rebase`，因与 PR #2 紧邻行冲突待变基验证后再合并。
-- 保持开放 PR #9（`ruff` `0.16.1` → `0.17.3`）与 PR #10（`mypy` `1.20.2` → `2.4.1`）：虽静态检查与类型检查本身通过，但当前基线 CI 存在 `Pillow 12.3.0` 安全漏洞（`pip-audit` 与 Dependabot 均提示需升至主版本 `13.0.0`，受 `pyproject.toml` `<13` 约束）及 `windows-smoke` 启动器退出码回归测试失败（`AssertionError: 1 != 7`），未强行合并或关闭。
+- 升级 `Pillow` 从 `12.3.0` 至 `13.0.0`，最低 Python 版本同步调整为 `3.11+`（`requirements.txt`、`pyproject.toml`、双平台启动器与 CI 矩阵），修复 43 个去重安全公告。
+- 单独说明：上游 `GHSA-rr9w-vmjp-9cg9`（`CVE-2026-137940`，medium，`ImageMath` 整数除法/取模异常）当前在 Pillow `13.0.0` 仍无官方修复版本；本项目未导入或调用 `ImageMath`，后续持续跟踪官方补丁。
+- 升级开发检查工具：`ruff` `0.16.1` → `0.17.3`、`mypy` `1.20.2` → `2.4.1`。
+- 修复 Windows 启动器运行时选择顺序（`.venv` → `python` → `py -3`）及 `--smoke-test` 退出码传播，避免在 `py -3` 指向另一套环境时误报失败或卡在 `pause`。
+- GitHub Actions 固定 `actions/checkout` 与 `actions/setup-python`（`@v7`）完整提交 SHA，并增加超时与并发取消配置。
 - 已启用仓库 Secret scanning、Secret scanning push protection、Dependabot alerts 与 Dependabot security updates；未启用自动合并。
 
 v3.7.1（当前最新版，2026-10-12）

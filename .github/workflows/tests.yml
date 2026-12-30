@@ -7,16 +7,22 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   unittest:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.10", "3.12", "3.14"]
+        python-version: ["3.11", "3.12", "3.14"]
 
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -26,8 +32,6 @@ jobs:
         run: |
           ruff check .
           mypy
-      - name: Dependency audit
-        run: pip-audit -r requirements.txt
       - name: Run unit tests
         working-directory: 图形序列查看器
         run: python -m unittest discover -s tests -v
@@ -38,13 +42,16 @@ jobs:
         if: matrix.python-version == '3.14'
         working-directory: 图形序列查看器
         run: xvfb-run -a env RUN_GUI_TESTS=1 python -m unittest tests.test_gui_integrity tests.test_gui_motion tests.test_gui_smoke -v
+      - name: Dependency audit
+        run: pip-audit -r requirements.txt
 
   windows-smoke:
     runs-on: windows-latest
+    timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.14"
           cache: pip
